@@ -30,5 +30,5 @@ This is How a typical RTC_DS1307 module looks like:
 
 ---
 ## 3.RTC_DS1307 Library
-To include RTC_DS1304 header file in your code, you need to add following lines in your code :
+To include RTC_DS1304 header file in your code, you need to add following lines in your code :  
 `#include "lib/rtc_ds1307.h"`
