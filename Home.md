@@ -29,3 +29,4 @@ This is How a typical RTC_DS1307 module looks like:
 <p align="center"><i>Figure: RTC_DS1307 Pin Diagram </i></p>
 
 ---
+## 3.RTC_DS1307 Library
