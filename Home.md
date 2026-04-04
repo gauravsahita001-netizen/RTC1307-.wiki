@@ -31,4 +31,5 @@ This is How a typical RTC_DS1307 module looks like:
 ---
 ## 3.RTC_DS1307 Library
 To include RTC_DS1304 header file in your code, you need to add following lines in your code :  
-`#include "lib/rtc_ds1307.h"`
+`#include "lib/rtc_ds1307.h"`  
+You can also find sources for RTC_DS1307 library here [RTC_DS1307 Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/lib/rtc_ds1307.c)
