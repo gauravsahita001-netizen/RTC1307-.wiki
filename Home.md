@@ -10,7 +10,7 @@ This is How a typical RTC_DS1307 module looks like:
 ---
 
 <p align="center">
-  <img src="https://tse3.mm.bing.net/th/id/OIP.ovWFxo4JfAl7XTtfABvQSgHaDx?pid=Api&P=0&h=180" width="500">
+  <img src="https://5.imimg.com/data5/SELLER/Default/2025/1/481522642/UM/NW/JZ/3266212/ds1307-rtc-i2c-module-at24c32-without-battery-1000x1000.jpg" width="500">
 </p>
 <p align="center"><i>Figure: RTC_DS1307 Module</i></p>
 
@@ -26,7 +26,7 @@ This is How a typical RTC_DS1307 module looks like:
 <p align="center">
   <img src="https://tse3.mm.bing.net/th/id/OIP.ovWFxo4JfAl7XTtfABvQSgHaDx?pid=Api&P=0&h=180" width="500">
 </p>
-<p align="center"><i>Figure: RTC_DS1307 Module</i></p>
+<p align="center"><i>Figure: RTC_DS1307 Pin Diagram </i></p>
 
 ---
 
