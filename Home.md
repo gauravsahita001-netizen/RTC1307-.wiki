@@ -7,6 +7,7 @@
 [For more details, Click here](https://www.analog.com/media/en/technical-documentation/data-sheets/ds1307.pdf)
 This is How a typical RTC_DS1307 module looks like:
 
+---
 
 <p align="center">
   <img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/438/description/DS1307_RTC_Pin_Details.jpg" width="500">
