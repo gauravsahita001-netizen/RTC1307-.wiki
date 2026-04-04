@@ -2,7 +2,7 @@
 
 ---
 
-## Introduction to RTC_DS1307
+## 1.Introduction to RTC_DS1307
 - This guide explores the DS1307 Real Time Clock (RTC) module, an element for precise timekeeping in a wide range of electronic systems. Commonly used in devices such as computers and servers, the DS1307 delivers dependable timekeeping through its built-in controller, quartz crystal resonator, and oscillator. In this guide, we'll examine its internal design, key technical features, interfacing techniques, and applications, showcasing how it maintains accuracy even with minimal power consumption.
 [For more details, Click here](https://www.analog.com/media/en/technical-documentation/data-sheets/ds1307.pdf)
 This is How a typical RTC_DS1307 module looks like:
@@ -15,7 +15,7 @@ This is How a typical RTC_DS1307 module looks like:
 <p align="center"><i>Figure: RTC_DS1307 Module</i></p>
 
 ---
-## RTC_DS1307 Pins and Wiring
+## 2.RTC_DS1307 Pins and Wiring
 - Pins 1&2(x1 and x2): The crystal oscillator must be allied to these two pins.
 - Pin3(V-Bat): This pin is connected to the battery’s Positive terminal which means it is a backup input supply for any normal 3 Volts lithium cell to keep precise timekeeping once the main power supply to the device is disrupted
 - Pin4(Gnd): It is the GND pin or negative power input pin of the RTC IC.
@@ -29,10 +29,3 @@ This is How a typical RTC_DS1307 module looks like:
 <p align="center"><i>Figure: RTC_DS1307 Pin Diagram </i></p>
 
 ---
-
-
-
-## 🧩 Code
-
-```c
-// Write your code here
