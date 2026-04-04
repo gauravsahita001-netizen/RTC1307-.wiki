@@ -2,9 +2,8 @@
 
 ---
 
-## 📌 Objective
-- Write what the user will learn
-- Keep it short and clear
+## Introduction to RTC 1307
+- 
 
 ---
 
