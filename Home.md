@@ -24,14 +24,9 @@ This is How a typical RTC_DS1307 module looks like:
 - Pin8(Vcc): +ve Power input of 5 volts.
 
 <p align="left">
- <img scr="https://arduinogetstarted.com/images/tutorial/arduino-ds1307-real-time-clock-wiring-diagram.jpg" width="300" height="200">
-</p>
-<p align="left"><i>Figure: Connection of RTC_DS1307 with Arduino uno </i></p>
-
-<p align="right">
  <img scr="https://www.elprocus.com/wp-content/uploads/2013/06/RTC-DS13071.png" width="300" height="200">
 </p>
-<p align="right"><i>Figure: Pin Diagram </i></p>
+<p align="left"><i>Figure: Connection of RTC_DS1307 with Arduino uno </i></p>
 
 ---
 
