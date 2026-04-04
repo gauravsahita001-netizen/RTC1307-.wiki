@@ -8,8 +8,10 @@
 This is How a typical RTC_DS1307 module looks like:
 
 
-<img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/438/description/DS1307_RTC_Pin_Details.jpg" width="300" height="200">
----
+<p align="center">
+  <img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/438/description/DS1307_RTC_Pin_Details.jpg" width="500">
+</p>
+<p align="center"><i>Figure: RTC_DS1307 Module</i></p>---
 
 ## 📖 Prerequisites
 - Basic C programming
