@@ -23,10 +23,10 @@ This is How a typical RTC_DS1307 module looks like:
 - Pin7(SQW/Out): This pin is used for obtaining square wave frequencies like; 1Hz, 4kHz, 8 kHz, (or) 32 kHz & is programmatically possible.
 - Pin8(Vcc): +ve Power input of 5 volts.
 
-<p align="left">
- <img scr="https://tse3.mm.bing.net/th/id/OIP.ovWFxo4JfAl7XTtfABvQSgHaDx?pid=Api&P=0&h=180" width="300" height="200">
+<p align="center">
+  <img src="https://tse3.mm.bing.net/th/id/OIP.ovWFxo4JfAl7XTtfABvQSgHaDx?pid=Api&P=0&h=180" width="500">
 </p>
-<p align="left"><i>Figure: Connection of RTC_DS1307 with Arduino uno </i></p>
+<p align="center"><i>Figure: RTC_DS1307 Module</i></p>
 
 ---
 
