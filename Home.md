@@ -30,27 +30,16 @@ This is How a typical RTC_DS1307 module looks like:
 <tr>
 
 <td align="left">
-  <img src="https://www.elprocus.com/wp-content/uploads/2013/06/RTC-DS13071.png" width="300">
-  <p><i>Pin Diagram of RTC_DS1307</i></p>
+  <img src="https://www.elprocus.com/wp-content/uploads/2013/06/RTC-DS13071.png" width="300" height="200">
+  <p><i>Pin Diagram of RTC_DS1307 </i></p>
 </td>
 
 <td align="right">
-  <img src="https://arduinogetstarted.com/images/tutorial/arduino-ds1307-real-time-clock-wiring-diagram.jpg" width="300">
-  <p><i>Right Image</i></p>
+  <img src="https://arduinogetstarted.com/images/tutorial/arduino-ds1307-real-time-clock-wiring-diagram.jpg" width="300" height="200">
+  <p><i>Connection Diagram </i></p>
 </td>
 
-</tr>
-</table>" width="300">
-  <p><i>Left Image</i></p>
-</td>
 
-<td align="right">
-  <img src="../wiki-images/image2.png" width="300">
-  <p><i>Right Image</i></p>
-</td>
-
-</tr>
-</table>
 ---
 
 ## 🧠 Concept Overview
