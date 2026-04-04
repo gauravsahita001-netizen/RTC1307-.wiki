@@ -14,6 +14,7 @@ This is How a typical RTC_DS1307 module looks like:
 </p>
 <p align="center"><i>Figure: RTC_DS1307 Module</i></p>
 
+---
 ## RTC_DS1307 Pins and Wiring
 - Pins 1&2(x1 and x2): The crystal oscillator must be allied to these two pins.
 - Pin3(V-Bat): This pin is connected to the battery’s Positive terminal which means it is a backup input supply for any normal 3 Volts lithium cell to keep precise timekeeping once the main power supply to the device is disrupted
@@ -42,22 +43,7 @@ This is How a typical RTC_DS1307 module looks like:
 
 ---
 
-## 🧠 Concept Overview
-Explain the concept in simple words:
-- What is it?
-- Why is it used?
-- Where is it used?
 
----
-
-## ⚙️ API / Functions Used
-
-| Function | Description |
-|----------|------------|
-| `function_name()` | Description |
-| `function_name()` | Description |
-
----
 
 ## 🧩 Code
 
