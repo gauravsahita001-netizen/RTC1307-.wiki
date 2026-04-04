@@ -14,11 +14,43 @@ This is How a typical RTC_DS1307 module looks like:
 </p>
 <p align="center"><i>Figure: RTC_DS1307 Module</i></p>
 
-## 📖 Prerequisites
-- Basic C programming
-- Understanding of Morey_OS
-- Previous tutorials (if required)
+## RTC_DS1307 Pins and Wiring
+- Pins 1&2(x1 and x2): The crystal oscillator must be allied to these two pins.
+- Pin3(V-Bat): This pin is connected to the battery’s Positive terminal which means it is a backup input supply for any normal 3 Volts lithium cell to keep precise timekeeping once the main power supply to the device is disrupted
+- Pin4(Gnd): It is the GND pin or negative power input pin of the RTC IC.
+- Pin5&6(SDA and SCL): The SCL pin is a CLK input I2C serial communication pin used for synchronizing the movement of data on the serial interface whereas the SDA pin is mainly used for the data I/O for the I2C serial interface
+- Pin7(SQW/Out): This pin is used for obtaining square wave frequencies like; 1Hz, 4kHz, 8 kHz, (or) 32 kHz & is programmatically possible.
+- Pin8(Vcc): +ve Power input of 5 volts.
 
+<table>
+<tr>
+
+<td align="left">
+  <img src="<table>
+<tr>
+
+<td align="left">
+  <img src="https://www.elprocus.com/wp-content/uploads/2013/06/RTC-DS13071.png" width="300">
+  <p><i>Pin Diagram of RTC_DS1307</i></p>
+</td>
+
+<td align="right">
+  <img src="https://arduinogetstarted.com/images/tutorial/arduino-ds1307-real-time-clock-wiring-diagram.jpg" width="300">
+  <p><i>Right Image</i></p>
+</td>
+
+</tr>
+</table>" width="300">
+  <p><i>Left Image</i></p>
+</td>
+
+<td align="right">
+  <img src="../wiki-images/image2.png" width="300">
+  <p><i>Right Image</i></p>
+</td>
+
+</tr>
+</table>
 ---
 
 ## 🧠 Concept Overview
