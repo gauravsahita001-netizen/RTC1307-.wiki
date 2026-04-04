@@ -10,7 +10,7 @@ This is How a typical RTC_DS1307 module looks like:
 ---
 
 <p align="center">
-  <img src="https://www.electronicwings.com/storage/PlatformSection/TopicContent/438/description/DS1307_RTC_Pin_Details.jpg" width="500">
+  <img src="https://tse3.mm.bing.net/th/id/OIP.ovWFxo4JfAl7XTtfABvQSgHaDx?pid=Api&P=0&h=180" width="500">
 </p>
 <p align="center"><i>Figure: RTC_DS1307 Module</i></p>
 
