@@ -219,3 +219,55 @@ END();
 ```
 
 ---
+## Makefile Content: 
+
+---
+```
+#for AVR mega series 
+PROJECT = rtc1307
+MOREY_OS_PATH = ../../..
+
+ARCH = AVR_MEGA
+CONTROLLER = MEGA8
+
+include $(MOREY_OS_PATH)/Makefile.include
+```
+```
+#for Arduino_UNO Dev Board
+PROJECT = rtc1307
+MOREY_OS_PATH = ../../..
+
+BOARD= ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include
+```
+
+---
+## Config.h File Content
+RTC using Software pins of I2C:  
+```
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+#define SERIAL_ENABLE
+#define I2C_SOFT_ENABLE
+// define software pins C3->A3 and C2->A2
+#define I2C_SOFT_SCL_PIN C3
+#define I2C_SOFT_SDA_PIN C2
+
+#endif
+
+```
+RTC using Hardware pins:  
+```
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+#define SERIAL_ENABLE
+
+#endif
+```
+
+---
