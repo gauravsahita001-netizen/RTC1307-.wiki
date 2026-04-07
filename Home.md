@@ -50,4 +50,76 @@ Above Funtion use to set intial Time and Date. Eg,
 `rtc1307_getDate(&day, &date, &month, &year);` -> Reads the current date from RTC  
 `rtc1307_getTime(&hour, &minute, &second);` -> Reads the current time from RTC  
 where, &day &date and all parameters are pointers. Values are stored in these variables.  
+# RTC1307 Lib Example Code  
+```c
+// main code
 
+// Declare here all header files used in the code.h , OS related files are included by default
+#include "morey_os.h"
+#include "Serial.h"
+#include "lib/rtc_ds1307.h"
+#include "util/stdlib.h"
+
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{    
+	Serial.begin(9600,SERIAL_8N1); // Initialize Serail Communication With 9600 Baud Rate 
+	rtc1307_begin(&I2cSoft, 100000, RTC1307_OUT_ZERO); // Initialize RTC I2C Soft Communication C2->SDA  C3->SCL
+}
+
+TASK_CREATE(rtc,"RTC"); 
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+TASK_AUTOSTART(&rtc);
+
+TASK_RUN(rtc)
+{
+	mos_uint8_t year, month, date, day, hour, minute, second; 
+	static char s[5]; // string buffer to store numbers after int-> string
+	
+	BEGIN();
+	
+	Serial.constPrintln("Welcome");
+        // Set Starting Time and Date 
+	rtc1307_setTime(11,15,0); 
+	rtc1307_setDate(3,18,5,22);
+        
+	while(1)
+	{
+		Serial.constPrint("Date = ");
+		
+		rtc1307_getDate(&day,&date,&month,&year);
+		
+                // ****Date****
+		itoa(date,s);  //Convert integer into String, because Serial.print() prints string
+		Serial.print(s); // print the string stored in string buf
+		Serial.write('-');
+		
+		itoa(month,s);
+		Serial.print(s);
+		Serial.write('-');
+		
+		itoa(year+2000,s);
+		Serial.print(s);				
+		
+		Serial.constPrint(", Time = ");
+		
+		rtc1307_getTime(&hour,&minute,&second);
+		
+                //****Time****
+		itoa(hour,s);
+		Serial.print(s);
+		Serial.write(':');
+		
+		itoa(minute,s);
+		Serial.print(s);
+		Serial.write(':');
+		
+		itoa(second,s);
+		Serial.println(s);
+		
+		DELAY_SEC_PRECISE(1);
+	}
+	END();
+}
+```
