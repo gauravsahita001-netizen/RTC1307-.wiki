@@ -90,7 +90,7 @@ TASK_RUN(rtc)
 		
 		rtc1307_getDate(&day,&date,&month,&year);
 		
-                // ****Date****
+            // ****Date****
 		itoa(date,s);  //Convert integer into String, because Serial.print() prints string
 		Serial.print(s); // print the string stored in string buf
 		Serial.write('-');
@@ -106,7 +106,7 @@ TASK_RUN(rtc)
 		
 		rtc1307_getTime(&hour,&minute,&second);
 		
-                //****Time****
+            //****Time****
 		itoa(hour,s);
 		Serial.print(s);
 		Serial.write(':');
@@ -123,3 +123,99 @@ TASK_RUN(rtc)
 	END();
 }
 ```
+
+---
+##Code Explanation  
+---
+morey_os.h header file is compulsory to include in all codes. Since we are using Serial communication and RTC functionality, we have added Serial.h and lib/rtc_ds1307.h header files. Also util/stdlib.h is included to use itoa() function.
+```
+#include "morey_os.h"
+#include "Serial.h"
+#include "lib/rtc_ds1307.h"
+#include "util/stdlib.h"
+```  
+Next we initialize Serial communication and RTC module inside setup function. Serial.begin() is used to start serial communication at 9600 baud rate. rtc1307_begin() initializes DS1307 RTC using software I2C with 100kHz speed. RTC1307_OUT_ZERO sets the output pin of RTC to LOW.
+```
+void setup(void)
+{    
+	Serial.begin(9600,SERIAL_8N1);
+	rtc1307_begin(&I2cSoft, 100000, RTC1307_OUT_ZERO);
+}
+```
+Next we create a process named rtc. Please note PROCESS macro has two inputs. First input is name of the process and second input is string name which is useful during debugging.
+
+```
+TASK_CREATE(rtc,"RTC");
+```
+Next we autostart the process at system startup. Atleast one process must be autostarted.
+```
+TASK_AUTOSTART(&rtc);
+```
+Next we declare PROCESS_THREAD for rtc process. This contains the main logic of the program. All variables must be declared before BEGIN() macro. Please note variables are declared as static because Morey_os uses cooperative scheduling.
+Process starts with BEGIN() macro. Serial.constPrintln() prints a constant string on serial monitor.
+```
+TASK_RUN(rtc)
+{
+	mos_uint8_t year, month, date, day, hour, minute, second;
+	static char s[5];
+        BEGIN();
+        Serial.constPrintln("Welcome");
+
+```
+Next we set initial time and date using rtc1307_setTime() and rtc1307_setDate(). Please note these functions will reset RTC values every time controller restarts.
+```
+rtc1307_setTime(11,15,0);
+rtc1307_setDate(3,18,5,22);
+```
+Next we use while(1) which is an infinite loop. Morey_os is based on cooperative threads, hence it is mandatory to use DELAY_SEC() or DELAY_SEC_PRECISE() inside infinite loop.  
+```
+while(1)
+{
+```
+Next we print date on serial monitor. rtc1307_getDate() reads current date from RTC. Since Serial.print() prints strings, we use itoa() function to convert integer values into string.
+```
+Serial.constPrint("Date = ");
+
+rtc1307_getDate(&day,&date,&month,&year);
+
+itoa(date,s);
+Serial.print(s);
+Serial.write('-');
+
+itoa(month,s);
+Serial.print(s);
+Serial.write('-');
+
+itoa(year+2000,s);
+Serial.print(s);
+```
+Date is displayed in format: ` DD-MM-YYYY `  
+---
+Next we print time. rtc1307_getTime() reads current time from RTC.
+```
+Serial.constPrint(", Time = ");
+
+rtc1307_getTime(&hour,&minute,&second);
+
+itoa(hour,s);
+Serial.print(s);
+Serial.write(':');
+
+itoa(minute,s);
+Serial.print(s);
+Serial.write(':');
+
+itoa(second,s);
+Serial.println(s);
+```
+Time is displayed in format:
+` HH:MM:SS ` 
+---
+Finally code ends with END() macro.
+```
+}
+END();
+}
+```
+
+---
