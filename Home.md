@@ -33,23 +33,70 @@ This is How a typical RTC_DS1307 module looks like:
 To include RTC_DS1304 header file in your code, you need to add following lines in your code :  
 `#include "lib/rtc_ds1307.h"`  
 You can also find sources for RTC_DS1307 library here [RTC_DS1307 Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/lib/rtc_ds1307.c)  
-## rtc1307_begin Funtion  
-First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function 
-`rtc1307_begin(const struct i2c_master_driver * i2c_port, mos_uint32_t i2c_baud, ms_uint8_t modos_uint8_t mode)` 
-In above declaration we used the rtc137_begin function, which initialises the RTC module and pre-defined function for more you can the library of rtc1307 in `os/lib/rtc_ds1307.c`. 
-`const struct i2c_master_driver` -> initialize RTC using I2C pins( for Software I2C pins use **I2cSoft** and for Hardware pins use **I2cMaster**)  
-`mos_uint32_t i2c_baud` -> sets I2C communication speed  
-`ms_uint8_t modos_uint8_t mode` -> Set mode SQW/OUT  
-## Set Time and Date Funtion  
-`rtc1307_setTime(HH,MM,SS)` -> Hour,Minute,Second   
-`rtc1307_setDate(Day,DD,MM,YY)`  
-Above Funtion use to set intial Time and Date. Eg,  
-	`rtc1307_setTime(11,15,0); // initial time 11:15:00 `  
-	`rtc1307_setDate(3,18,5,22); // inital date 18/05/2022 Day-Wednesday `  
-## Get Date and Time Function 
-`rtc1307_getDate(&day, &date, &month, &year);` -> Reads the current date from RTC  
-`rtc1307_getTime(&hour, &minute, &second);` -> Reads the current time from RTC  
+## rtc1307_begin Function
+First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function `rtc1307_begin()`  
+
+In above declaration we used the rtc137_begin function, which initialises the RTC module and pre-defined function for more you can the library of rtc1307 in `os/lib/rtc_ds1307.c`.  
+
+There are 3 parameters which should be passed to the function:  
+* I2C Port Select: Initialise RTC module using I2C pins  
+* baud_rate: sets I2C communication speed  
+* set mode: SQW/OUT (either sqarewaves of 1kHz, 4kHz,8kHz,32kHz or Output 0/1)  
+ 
+This lib supports different output modes:  
+   
+1.  RTC1307_OUT_ZERO     	// gives constant 0 output
+2.  RTC1307_OUT_ONE     	// gives constant 1 output
+3.  RTC1307_SQR_1HZ      	// gives 1kHz square wave
+4.  RTC1307_SQR_4KHZ     	// gives 4kHz square wave
+5.  RTC1307_SQR_8KHZ    	// gives 8kHz square wave
+6.  RTC1307_SQR_32KHZ           // gives 32kHz square wave
+
+Example:  
+1. for Software I2C pins:  
+    
+         rtc1307_begin(&I2cSoft, 100000, RTC1307_OUT_ZERO);
+         
+2. for Hardware I2C pins:  
+        
+         rtc1307_begin(&I2cMaster, 100000, RTC1307_OUT_ZERO);
+        
+---       
+
+         
+## Set Time and Date Function:  
+  
+         rtc1307_setTime()     
+         rtc1307_setDate()  
+ 
+Above Funtion use to set intial Time and Date. 
+
+Example:  
+  
+	rtc1307_setTime(11,15,0); // initial time 11:15:00   
+	rtc1307_setDate(3,18,5,22); // inital date 18/05/2022 Day-Wednesday   
+
+---
+## Get Date and Time Function:  
+        
+        rtc_getDate();
+        rtc_getTime();
+
+Above function reads the current date and time respectively.  
+
+Example:    
+
+For current Date:  
+  
+        rtc1307_getDate(&day, &date, &month, &year); // Reads the current date from RTC  
+
+For current Time:  
+
+        rtc1307_getTime(&hour, &minute, &second);  //Reads the current time from RTC  
+
+
 where, &day &date and all parameters are pointers. Values are stored in these variables.  
+---
 # RTC1307 Lib Example Code  
 ```c
 // main code
@@ -252,7 +299,7 @@ RTC using Software pins of I2C:
 #define COMPILER AVR_GCC
 #define SERIAL_ENABLE
 #define I2C_SOFT_ENABLE
-// define software pins C3->A3 and C2->A2
+// defined software pins C3->A3 and C2->A2
 #define I2C_SOFT_SCL_PIN C3
 #define I2C_SOFT_SDA_PIN C2
 
