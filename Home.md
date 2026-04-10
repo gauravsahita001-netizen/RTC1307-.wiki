@@ -33,7 +33,7 @@ This is How a typical RTC_DS1307 module looks like:
 To include RTC_DS1304 header file in your code, you need to add following lines in your code :  
 `#include "lib/rtc_ds1307.h"`  
 You can also find sources for RTC_DS1307 library here [RTC_DS1307 Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/lib/rtc_ds1307.c)  
-## rtc1307_begin Function
+## 3.1 rtc1307_begin Function
 First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function `rtc1307_begin()`  
 
 In above declaration we used the rtc137_begin function, which initialises the RTC module and pre-defined function for more you can the library of rtc1307 in `os/lib/rtc_ds1307.c`.  
@@ -64,7 +64,7 @@ Example:
 ---       
 
          
-## Set Time and Date Function:  
+## 3.2 Set Time and Date Function:  
   
          rtc1307_setTime()     
          rtc1307_setDate()  
@@ -77,7 +77,7 @@ Example:
 	rtc1307_setDate(3,18,5,22); // inital date 18/05/2022 Day-Wednesday   
 
 ---
-## Get Date and Time Function:  
+## 3.3 Get Date and Time Function:  
         
         rtc_getDate();
         rtc_getTime();
@@ -96,7 +96,7 @@ For current Time:
 
 *  where, &day &date and all parameters are pointers. Values are stored in these variables.  
 ---
-# RTC1307 Lib Example Code  
+#  4 RTC1307 Lib Example Code  
 ```c
 // main code
 
@@ -171,7 +171,7 @@ TASK_RUN(rtc)
 ```
 
 ---
-##Code Explanation  
+## 4.1 Code Explanation  
 ---
 morey_os.h header file is compulsory to include in all codes. Since we are using Serial communication and RTC functionality, we have added Serial.h and lib/rtc_ds1307.h header files. Also util/stdlib.h is included to use itoa() function.
 ```
@@ -235,7 +235,9 @@ Serial.write('-');
 itoa(year+2000,s);
 Serial.print(s);
 ```
-Date is displayed in format: ` DD-MM-YYYY `  
+* Date is displayed in format: ` DD-MM-YYYY `  
+
+***
 ---
 Next we print time. rtc1307_getTime() reads current time from RTC.
 ```
@@ -254,8 +256,7 @@ Serial.write(':');
 itoa(second,s);
 Serial.println(s);
 ```
-Time is displayed in format:
-` HH:MM:SS ` 
+*  Time is displayed in format: ` HH:MM:SS ` 
 ---
 Finally code ends with END() macro.
 ```
@@ -317,3 +318,5 @@ RTC using Hardware pins:
 ```
 
 ---
+
+***
