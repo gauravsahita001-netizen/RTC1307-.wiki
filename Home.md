@@ -31,12 +31,18 @@ This is How a typical RTC_DS1307 module looks like:
 ---
 ## 3.RTC_DS1307 Library
 To include RTC_DS1304 header file in your code, you need to add following lines in your code :  
-`#include "lib/rtc_ds1307.h"`  
+```
+#include "lib/rtc_ds1307.h"
+```  
 You can also find sources for RTC_DS1307 library here [RTC_DS1307 Lib](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/lib/rtc_ds1307.c)  
 ## 3.1 rtc1307_begin Function
-First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function `rtc1307_begin()`  
+First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function 
 
-In above declaration we used the rtc137_begin function, which initialises the RTC module and pre-defined function for more you can the library of rtc1307 in `os/lib/rtc_ds1307.c`.  
+```
+rtc1307_begin()
+```  
+
+In above declaration we used the rtc137_begin function, which initialises the RTC module and pre-defined function for more you can the library of rtc1307 in **os/lib/rtc_ds1307.c** .
 
 There are 3 parameters which should be passed to the function:  
 * I2C Port Select: Initialise RTC module using I2C pins  
@@ -173,6 +179,8 @@ TASK_RUN(rtc)
 ---
 ## 4.1 Code Explanation  
 ---
+### 4.1.1 Header Files:  
+ 
 morey_os.h header file is compulsory to include in all codes. Since we are using Serial communication and RTC functionality, we have added Serial.h and lib/rtc_ds1307.h header files. Also util/stdlib.h is included to use itoa() function.
 ```
 #include "morey_os.h"
@@ -180,6 +188,8 @@ morey_os.h header file is compulsory to include in all codes. Since we are using
 #include "lib/rtc_ds1307.h"
 #include "util/stdlib.h"
 ```  
+### 4.1.2 Setup function:  
+
 Next we initialize Serial communication and RTC module inside setup function. Serial.begin() is used to start serial communication at 9600 baud rate. rtc1307_begin() initializes DS1307 RTC using software I2C with 100kHz speed. RTC1307_OUT_ZERO sets the output pin of RTC to LOW.
 ```
 void setup(void)
@@ -188,6 +198,8 @@ void setup(void)
 	rtc1307_begin(&I2cSoft, 100000, RTC1307_OUT_ZERO);
 }
 ```
+### 4.1.3 Task-Related Function using Morey_os:    
+
 Next we create a process named rtc. Please note PROCESS macro has two inputs. First input is name of the process and second input is string name which is useful during debugging.
 
 ```
@@ -266,7 +278,7 @@ END();
 ```
 
 ---
-## Makefile Content: 
+### 4.1.4 Makefile Content: 
 
 ---
 ```
@@ -289,8 +301,21 @@ BOARD= ARDUINO_UNO
 include $(MOREY_OS_PATH)/Makefile.include
 ```
 
+**PROJECT** Macro will hold name of the **Project File Name**. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
+
+
 ---
-## Config.h File Content
+### 4.1.5 Config.h File Content:  
+
+This file declares Macros which are visible only inside the Morey_os. In every config.h, we have to mention following lines:  
+
+          #ifndef CONFIG_H
+          #define CONFIG_H
+          
+
+          #endif
+
+
 RTC using Software pins of I2C:  
 ```
 #ifndef CONFIG_H
@@ -307,6 +332,7 @@ RTC using Software pins of I2C:
 
 ```
 RTC using Hardware pins:  
+
 ```
 #ifndef CONFIG_H
 #define CONFIG_H
@@ -316,7 +342,6 @@ RTC using Hardware pins:
 
 #endif
 ```
-
 ---
 
 ***
