@@ -94,7 +94,7 @@ For current Time:
 
         rtc1307_getTime(&hour, &minute, &second);  //Reads the current time from RTC  
 
- where, &day &date and all parameters are pointers. Values are stored in these variables.  
+*  where, &day &date and all parameters are pointers. Values are stored in these variables.  
 ---
 # RTC1307 Lib Example Code  
 ```c
