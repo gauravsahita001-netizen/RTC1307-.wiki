@@ -41,10 +41,21 @@ For more details, refer this [RTC3231 Datasheet](https://www.analog.com/media/en
 | PIN 15-16| SDA/SCL     | I2C data and clock lines|
 ---
 
-#  3 RTC3231 Library:  
+# 3 RTC3231 Wiring Connections  
+* VCC → 5V: Powers the RTC module
+* GND → GND: Common ground
+* SDA (Data line) → A4 (I2C data pin)
+* SCL (Clock line) → A5 (I2C clock pin)
+
+#  4 RTC3231 Library:  
 
 In order to use RTC3231 Module, you need to inlcude following lines in your code:  
 
 ```
 #include "lib/rtc_ds3231.h"  
 ```
+3.1 :  rtc3231_begin():  
+Declaration:  
+`rtc1307_begin(const struct i2c_master_driver * i2c_port, mos_uint32_t i2c_baud, mos_uint8_t mode)`  
+
+
