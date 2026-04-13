@@ -502,7 +502,7 @@ TASK_RUN(rtc)
 	END();
 }   
 
-MakeFile and Config File remainds same but Name of PROJECT in makefile should be same as File of Code(main.c).   
 
 ```  
 
+MakeFile and Config File remainds same but Name of PROJECT in makefile should be same as File of Code(main.c).   
