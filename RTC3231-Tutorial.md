@@ -192,7 +192,7 @@ if (ds3231_isAlarmExpired(1)) {
     // Do your task here (e.g., toggle LED, log event)
 
     // Clear flags so it can trigger again  
-    // When you want a **recurring **alarm  
+    // When you want a **recurring** alarm  
     ds3231_clearAlarmFlags(); 
 }
 ```  
@@ -239,6 +239,156 @@ ds3231_enableAlarmInterrupt(1); // Enable Alarm1 interrupt
 ds3231_enableAlarmInterrupt(2); // Enable Alarm2 interrupt
 ```
 
+# 5 RTC3231 Lib Example Code:  
 
+```
+// Declare here all header files used in the code.h , OS related files are included by default
+#include "morey_os.h"
+#include "Serial.h"
+#include "lib/rtc_ds3231.h"
+#include "util/stdlib.h"
 
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{    
+	Serial.begin(9600,SERIAL_8N1);
+	rtc3231_begin(&I2cMaster, 100000, RTC3231_OUT_ONE, RTC3231_SQR_32KHZ_DISABLE);
+}
 
+TASK_CREATE(rtc,"RTC");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+AUTOSTART_PROCESSES(&rtc);
+
+TASK_RUN(rtc)
+{
+	mos_uint8_t year, month, date, day, hour, minute, second;
+	static char s[5];
+	
+	BEGIN();
+	
+	Serial.constPrintln("Welcome");
+	rtc3231_setTime(11,15,0);
+	rtc3231_setDate(3,18,5,22);
+	while(1)
+	{
+		Serial.constPrint("Date = ");
+		
+		rtc3231_getDate(&day,&date,&month,&year);
+		
+		itoa(date,s);
+		Serial.print(s);
+		Serial.write('-');
+		
+		itoa(month,s);
+		Serial.print(s);
+		Serial.write('-');
+		
+		itoa(year+2000,s);
+		Serial.print(s);				
+		
+		Serial.constPrint(", Time = ");
+		
+		rtc3231_getTime(&hour,&minute,&second);
+		
+		itoa(hour,s);
+		Serial.print(s);
+		Serial.write(':');
+		
+		itoa(minute,s);
+		Serial.print(s);
+		Serial.write(':');
+		
+		itoa(second,s);
+		Serial.println(s);
+		
+		DELAY_SEC_PRECISE(1);
+	}
+	END();
+}  
+```  
+# 6 Code Explanation:  
+## 6.1  Included Header Files:  
+
+These headers bring in the operating system, serial port, RTC driver, and utility functions.
+
+```
+#include "morey_os.h"      // Core OS functions (task scheduling, delays, etc.)
+#include "Serial.h"        // Serial communication functions
+#include "lib/rtc_ds3231.h"// RTC DS3231 driver library
+#include "util/stdlib.h"   // Utility functions (like itoa for number-to-string)
+```
+## 6.2  Setup Function:  
+
+* Initialises the serial port at 9600 baud, 8 data bits, no parity, 1 stop bit.  
+* Initialises the DS3231 RTC over I²C at 100 kHz, with output mode set to logic “1” and square-wave disabled.
+
+```
+void setup(void)
+{    
+    Serial.begin(9600,SERIAL_8N1); 
+    rtc3231_begin(&I2cMaster, 100000, RTC3231_OUT_ONE, RTC3231_SQR_32KHZ_DISABLE);
+}
+```  
+## 6.3 Task Create:  
+
+* Creates a task named **rtc**.  
+* Autostarts this task when the program runs (so it begins automatically).
+
+```
+TASK_CREATE(rtc,"RTC");
+AUTOSTART_PROCESSES(&rtc);
+```
+
+## 6.4 Task Execution:  
+
+```
+TASK_RUN(rtc)
+{
+    mos_uint8_t year, month, date, day, hour, minute, second;
+    static char s[5];
+    
+    BEGIN();
+    
+    Serial.constPrintln("Welcome");
+    rtc3231_setTime(11,15,0);       // Set time to 11:15:00
+    rtc3231_setDate(3,18,5,22);     // Set date: Tuesday, 18-May-2022
+    
+    while(1)
+    {
+        Serial.constPrint("Date = ");
+        
+        rtc3231_getDate(&day,&date,&month,&year);
+        
+        itoa(date,s);   Serial.print(s); Serial.write('-');
+        itoa(month,s);  Serial.print(s); Serial.write('-');
+        itoa(year+2000,s); Serial.print(s);
+        
+        Serial.constPrint(", Time = ");
+        
+        rtc3231_getTime(&hour,&minute,&second);
+        
+        itoa(hour,s);   Serial.print(s); Serial.write(':');
+        itoa(minute,s); Serial.print(s); Serial.write(':');
+        itoa(second,s); Serial.println(s);
+        
+        DELAY_SEC_PRECISE(1); // Wait exactly 1 second
+    }
+    END();
+}
+```  
+What’s Happening:  
+
+* Variables declared for time/date.  
+* Prints “Welcome” once at startup.  
+* Sets RTC time/date initially.  
+
+* Inside the infinite loop:  
+
+ Reads date from RTC (rtc3231_getDate) and prints it in DD-MM-YYYY format.
+
+ Reads time from RTC (rtc3231_getTime) and prints it in HH:MM:SS format.
+
+ Waits exactly 1 second before repeating.
+
+So the task continuously prints the current date and time every second.
