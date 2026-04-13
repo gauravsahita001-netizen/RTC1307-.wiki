@@ -391,4 +391,118 @@ What’s Happening:
 
  Waits exactly 1 second before repeating.
 
-So the task continuously prints the current date and time every second.
+So the task continuously prints the current date and time every second.  
+## 6.5 MakeFile Content:  
+```
+#for Arduino_UNO Dev Board
+PROJECT = rtc1307
+MOREY_OS_PATH = ../../..
+
+BOARD= ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include   
+```  
+PROJECT Macro will hold name of the Project File Name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.
+
+## 6.6 Config.h File Content:  
+
+This file declares Macros which are visible only inside the Morey_os. In every config.h
+
+```
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+#define SERIAL_ENABLE
+
+#endif
+```   
+# 7 Supplementary Code:   
+
+
+This Codes Triggeres alarm at 11:16:00 hrs.  
+
+```
+// Declare here all header files used in the code.h , OS related files are included by default
+#include "morey_os.h"
+#include "Serial.h"
+#include "lib/rtc_ds3231.h"
+#include "util/stdlib.h"
+
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{    
+	Serial.begin(9600,SERIAL_8N1);
+	// RTC3231_INT_ENABLE -> Enables Alarm1 & Alarm2
+	rtc3231_begin(&I2cMaster, 100000, RTC3231_INT_ENABLE, RTC3231_SQR_32KHZ_DISABLE); 
+
+}
+
+TASK_CREATE(rtc,"RTC");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+TASK_AUTOSTART(&rtc);
+
+TASK_RUN(rtc)
+{
+	mos_uint8_t year, month, date, day, hour, minute, second;
+	static char s[8];
+	
+	BEGIN();
+	
+	Serial.constPrintln("Welcome");  
+	// Set the intial Time and Date 
+	rtc3231_setTime(11,15,0);
+	rtc3231_setDate(3,18,5,22);
+    
+	// Set Alarm 
+	rtc3231_setAlarm1(RTC3231_ALARM1_MODE3,0,11,16,0);
+
+	while(1)
+	{
+		Serial.constPrint("Date = ");
+		
+		// printing current Date
+		rtc3231_getDate(&day,&date,&month,&year);
+		
+		itoa(date,s);
+		Serial.print(s);
+		Serial.write('-');
+		
+		itoa(month,s);
+		Serial.print(s);
+		Serial.write('-');
+		
+		itoa(year+2000,s);
+		Serial.print(s);				
+		
+		Serial.constPrint(", Time = ");
+		
+		// printing current Time 
+		rtc3231_getTime(&hour,&minute,&second);
+		
+		itoa(hour,s);
+		Serial.print(s);
+		Serial.write(':');
+		
+		itoa(minute,s);
+		Serial.print(s);
+		Serial.write(':');
+		
+		itoa(second,s);
+		Serial.println(s);
+		
+		// Check Alarm 
+		if(rtc3231_isExpiredAlarm1()){
+			Serial.constPrintln("Alarm Triggered time: 11:16:00");
+			rtc3231_resetAlarm1();
+		}
+		DELAY_SEC_PRECISE(1);
+	}
+	END();
+}   
+
+MakeFile and Config File remainds same but Name of PROJECT in makefile should be same as File of Code(main.c).   
+
+```  
+
