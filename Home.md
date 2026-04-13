@@ -85,8 +85,8 @@ Example:
 ---
 ## 3.3 Get Date and Time Function:  
         
-        rtc_getDate();
-        rtc_getTime();
+        rtc1307_getDate();
+        rtc1307_getTime();
 
 Above function reads the current date and time respectively.  
 
