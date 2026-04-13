@@ -54,8 +54,131 @@ In order to use RTC3231 Module, you need to inlcude following lines in your code
 ```
 #include "lib/rtc_ds3231.h"  
 ```
-3.1 :  rtc3231_begin():  
+# 4.1 : rtc3231_begin():  
 Declaration:  
 `rtc1307_begin(const struct i2c_master_driver * i2c_port, mos_uint32_t i2c_baud, mos_uint8_t mode)`  
+First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function 
 
+```
+rtc3231_begin()
+```  
+
+In above declaration we used the rtc137_begin function, which initialises the RTC module and pre-defined function for more you can the library of rtc1307 in **os/lib/rtc_ds1307.c** .
+
+There are 3 parameters which should be passed to the function:  
+* I2C Port Select: Initialise RTC module using I2C pins  
+* baud_rate: sets I2C communication speed  
+* set mode: SQW/OUT (either sqarewaves of 1kHz, 4kHz,8kHz,32kHz or Output 0/1)  
+ 
+This lib supports different output modes:  
+   
+1.RTC3231_INT_ENABLE  
+2.RTC3231_OUT_ONE  
+3.RTC3231_SQR_1kHz   
+4.RTC3231_SQR_4kHz   
+5.RTC3231_SQR_8kHz   
+6.RTC3231_SQR_32kHz_ENABLE  
+
+Example:  
+```
+         rtc1307_begin(&I2cMaster, 100000, RTC1307_INT_ENABLE);  
+```  
+## 4.3 Set Time and Date Function:  
+  
+         rtc1307_setTime()     
+         rtc1307_setDate()  
+ 
+Above Function is used to set the initial Time and Date. 
+
+Example:  
+  
+	rtc3231_setTime(11,15,0); // initial time 11:15:00   
+	rtc3231_setDate(3,18,5,22); // inital date 18/05/2022 Day-Wednesday   
+
+---
+## 4.4 Get Date and Time Function:  
+        
+        rtc3231_getDate();
+        rtc3231_getTime();
+
+Above function reads the current date and time respectively.  
+
+Example:    
+
+For current Date:  
+  
+        rtc3231_getDate(&day, &date, &month, &year); // Reads the current date from RTC  
+
+For current Time:  
+
+        rtc3231_getTime(&hour, &minute, &second);  //Reads the current time from RTC  
+
+*  where, &day &date and all parameters are pointers. Values are stored in these variables.  
+---
+## 4.5 Alarm Function: 
+
+In RTC3231, there is an alarm functionality too. There is 2 alarms Alarm1 and Alarm2.  
+
+### 4.5.1 Set Alarm Function:  
+
+**Alarm1:   **
+```
+   rtc3231_setAlarm1(mode, date_day, hour, minute, second);
+```  
+
+Modes of Alarm1:  
+1. Alarm once per second  
+```
+    RTC3231_ALARM1_MODE0
+```
+2. Alarm when seconds match  
+```
+    RTC3231_ALARM1_MODE1
+```
+
+3. Alarm when minutes and seconds match  
+```
+    RTC3231_ALARM1_MODE2
+```
+4. Alarm when hours, minutes, and seconds match  
+```
+    RTC3231_ALARM1_MODE3
+```
+5. Alarm when hours, minutes, and seconds match  
+```
+    RTC3231_ALARM1_MODE4
+```
+6. Alarm when day, hours, minutes, and seconds match  
+```
+    RTC3231_ALARM1_MODE5
+```
+
+---
+**Alarm2:   **
+```
+   rtc3231_setAlarm2(mode, date_day, hour, minute, second);
+```  
+
+Modes of Alarm1:  
+1. Alarm once per minute (00 seconds of every minute)  
+```
+    RTC3231_ALARM2_MODE0
+```
+2.  Alarm when minutes match  
+```
+    RTC3231_ALARM2_MODE1
+```
+
+3. Alarm when hours and minutes match  
+```
+    RTC3231_ALARM2_MODE2
+```
+4. Alarm when date, hour, and minutes match  
+```
+    RTC3231_ALARM2_MODE3
+```
+5. Alarm when day, hours, and minutes match  
+```
+    RTC3231_ALARM2_MODE4
+```
 
