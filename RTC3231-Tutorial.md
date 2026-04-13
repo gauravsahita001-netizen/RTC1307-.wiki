@@ -159,7 +159,7 @@ Modes of Alarm1:
    rtc3231_setAlarm2(mode, date_day, hour, minute, second);
 ```  
 
-Modes of Alarm1:  
+Modes of Alarm2:  
 1. Alarm once per minute (00 seconds of every minute)  
 ```
     RTC3231_ALARM2_MODE0
@@ -181,4 +181,62 @@ Modes of Alarm1:
 ```
     RTC3231_ALARM2_MODE4
 ```
+### 4.5.2 ds3231_isAlarmExpired(alarmNumber): 
+ 
+Checks if the chosen alarm has triggered (i.e. is expired).  
+
+Example:  
+```
+if (ds3231_isAlarmExpired(1)) {
+    // Alarm1 has fired
+    // Do your task here (e.g., toggle LED, log event)
+
+    // Clear flags so it can trigger again
+    ds3231_clearAlarmFlags(); 
+}
+```  
+```
+if (ds3231_isAlarmExpired(1)) {
+    // Alarm1 has fired
+    // Do your task here (e.g., toggle LED, log event)
+
+    // reset the respective alarm to reconfig  
+       ds3231_resetAlarm(1);   
+}  
+```  
+
+### 4.5.3 ds3231_resetAlarm(alarmNumber):  
+
+Clears and resets the chosen alarm (Alarm1 or Alarm2).  
+
+Example:  
+```
+// Reset Alarm1 so it can be reconfigured
+ds3231_resetAlarm(1);
+```  
+
+```
+// Reset Alarm2
+ds3231_resetAlarm(2);
+```  
+### 4.5.4 ds3231_clearAlarmFlags():  
+
+Clears alarm interrupt flags after an alarm has triggered.  
+
+Example:  
+```
+ds3231_clearAlarmFlags();
+```  
+4.5.5 ds3231_enableAlarmInterrupt(alarmNumber):  
+
+Enables the INT/SQW pin to output a signal when the alarm fires.  
+
+Example:  
+```
+ds3231_enableAlarmInterrupt(1); // Enable Alarm1 interrupt
+ds3231_enableAlarmInterrupt(2); // Enable Alarm2 interrupt
+```
+
+
+
 
