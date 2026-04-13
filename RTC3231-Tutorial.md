@@ -191,7 +191,8 @@ if (ds3231_isAlarmExpired(1)) {
     // Alarm1 has fired
     // Do your task here (e.g., toggle LED, log event)
 
-    // Clear flags so it can trigger again
+    // Clear flags so it can trigger again  
+    // When you want a **recurring **alarm  
     ds3231_clearAlarmFlags(); 
 }
 ```  
@@ -200,7 +201,8 @@ if (ds3231_isAlarmExpired(1)) {
     // Alarm1 has fired
     // Do your task here (e.g., toggle LED, log event)
 
-    // reset the respective alarm to reconfig  
+    // reset the respective alarm to reconfig    
+    // when you want a **one-shot** alarm
        ds3231_resetAlarm(1);   
 }  
 ```  
