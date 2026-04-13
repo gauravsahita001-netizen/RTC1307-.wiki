@@ -54,7 +54,7 @@ In order to use RTC3231 Module, you need to inlcude following lines in your code
 ```
 #include "lib/rtc_ds3231.h"  
 ```
-# 4.1 : rtc3231_begin():  
+## 4.1 rtc3231_begin():  
 Declaration:  
 `rtc1307_begin(const struct i2c_master_driver * i2c_port, mos_uint32_t i2c_baud, mos_uint8_t mode)`  
 First step is to initialise the RTC_DS1307, which holds the all the essential data required by RTC_DS1307 lib function 
