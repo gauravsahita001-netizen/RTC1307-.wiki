@@ -79,6 +79,44 @@ This signals the end of communication.
     Enables simple and efficient communication with multiple devices.  
 </p>
 
+# I2C Communication Example (Arduino Uno Master-Slave):  
+## Connection:  
+
+<img width="1024" height="419" alt="image" src="https://github.com/user-attachments/assets/50145a63-d363-4fb8-b1ad-5e1ad03d7936" />
+
+## Hardware Setup:  
+* Device Used:  
+   1 x Arduino Uno (Master)  
+   1 x Arduino Uno (Slave)  
+* Connection:  
+* SDA (A4) → SDA (A4)  
+* SCL (A5) → SCL (A5)  
+* GND → GND (common ground)  
+* Add 4.7/2.2 kΩ pull-up resistors from SDA and SCL to Vcc  
+## Working Principle:  
+* The master sends the message "hello" to the slave.  
+* After sending, the master requests data from the slave.  
+* The slave receives the message and prints it on the serial monitor.  
+* The slave then responds with the message "bye".  
+* The master receives this response and displays it.  
+
+This communication happens repeatedly at regular intervals.  
+## Master Operation:  
+* Initializes I2C at 100 kHz clock speed.  
+* Sends "hello" to slave address `0x10`.  
+* Requests 4 bytes of data from the slave.  
+* Displays:  
+     `success` if communication is successful  
+      `Received data from the slave`  
+## Slave Operation:  
+* Configured with I2C address `0x10`.    
+* Waits for data from the master.    
+* When data is received:  
+      Reads and prints the message.  
+* When the master requests data:  
+      Send `bye` back to the master.  
+
+
 
 
 
