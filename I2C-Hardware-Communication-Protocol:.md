@@ -36,14 +36,14 @@ Sent after every byte (address or data)
 **NACK (1)**: Data not received / end of communication  
 
 ## 1.2 How does this protocol works?  
-## Addressing:  
+### 1.2.1 Addressing:  
 I2C does not have a slave select lines like SPI, so it needs another way. So, it sends the address of the Slave before the data bits. If it matches the Slave's Address, then it sends data to the targeted Slave.  
 In case of multiple slave, it compares the address, then the slave sends ACK bit- 0 back to Master. If the address doesn't match, the slave does nothing and the SDA line remains high.  
-###  1.2.1 Read/Write Bit:  
+###  1.2.2 Read/Write Bit:  
 The las0t bit of the address frame indicates the data direction.  
 * 0 (LOW) → Master writes data to the slave  
 * 1 (HIGH) → Master reads data from the slave  
-###  1.2.2 The Data Frames:  
+###  1.2.3 The Data Frames:  
 * After receiving the ACK from the slave, the master starts sending data.  
 * Data Frame:  
 Always 8 bits long.    
