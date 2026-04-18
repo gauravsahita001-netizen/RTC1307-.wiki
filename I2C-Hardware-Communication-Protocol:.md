@@ -1,4 +1,4 @@
-# Introduction to I2C Protocol:  
+# 1. Introduction to I2C Protocol:  
 First, Understand Why this is different from SPI and UART.
 * I2C is a flexible communication protocol combining features of SPI and UART.
 * Supports multiple slave devices connected to a single master (similar to SPI).
@@ -13,7 +13,7 @@ I2C Uses two wires to Send and Recieve Data:
 <p><em> Figure: I2C Communication protocol</em>
 </p>  
 
-# I2C Message Frames:  
+## 1.1 I2C Message Frames:  
 
 <img width="1280" height="323" alt="image" src="https://github.com/user-attachments/assets/cb6e07f8-897e-437b-8aa7-396eab1497e0" />
 
@@ -35,15 +35,15 @@ Sent after every byte (address or data)
 **ACK (0)**: Data received successfully  
 **NACK (1)**: Data not received / end of communication  
 
-# How does this protocol works?  
+## 1.2 How does this protocol works?  
 ## Addressing:  
 I2C does not have a slave select lines like SPI, so it needs another way. So, it sends the address of the Slave before the data bits. If it matches the Slave's Address, then it sends data to the targeted Slave.  
 In case of multiple slave, it compares the address, then the slave sends ACK bit- 0 back to Master. If the address doesn't match, the slave does nothing and the SDA line remains high.  
-## Read/Write Bit:  
-The last bit of the address frame indicates the data direction.  
+###  1.2.1 Read/Write Bit:  
+The las0t bit of the address frame indicates the data direction.  
 * 0 (LOW) → Master writes data to the slave  
 * 1 (HIGH) → Master reads data from the slave  
-## The Data Frames:  
+###  1.2.2 The Data Frames:  
 * After receiving the ACK from the slave, the master starts sending data.  
 * Data Frame:  
 Always 8 bits long.    
@@ -79,12 +79,12 @@ This signals the end of communication.
     Enables simple and efficient communication with multiple devices.  
 </p>
 
-# I2C Communication Example (Arduino Uno Master-Slave):  
-## Connection:  
+# 2. I2C Communication Example (Arduino Uno Master-Slave):  
+## 2.1 Connection:  
 
 <img width="1024" height="419" alt="image" src="https://github.com/user-attachments/assets/50145a63-d363-4fb8-b1ad-5e1ad03d7936" />
 
-## Hardware Setup:  
+## 2.2 Hardware Setup:  
 * Device Used:  
    1 x Arduino Uno (Master)  
    1 x Arduino Uno (Slave)  
@@ -93,7 +93,7 @@ This signals the end of communication.
 * SCL (A5) → SCL (A5)  
 * GND → GND (common ground)  
 * Add 4.7/2.2 kΩ pull-up resistors from SDA and SCL to Vcc  
-## Working Principle:  
+## 2.3 Working Principle:  
 * The master sends the message "hello" to the slave.  
 * After sending, the master requests data from the slave.  
 * The slave receives the message and prints it on the serial monitor.  
@@ -101,22 +101,20 @@ This signals the end of communication.
 * The master receives this response and displays it.  
 
 This communication happens repeatedly at regular intervals.  
-## Master Operation:  
+## 2.4 Master Operation:  
 * Initializes I2C at 100 kHz clock speed.  
 * Sends "hello" to slave address `0x10`.  
 * Requests 4 bytes of data from the slave.  
 * Displays:  
      `success` if communication is successful  
       `Received data from the slave`  
-## Slave Operation:  
+## 2.5 Slave Operation:  
 * Configured with I2C address `0x10`.    
 * Waits for data from the master.    
 * When data is received:  
       Reads and prints the message.  
 * When the master requests data:  
       Send `bye` back to the master.  
-
-
 
 
 
