@@ -126,7 +126,7 @@ To include I2C Master-Slave header file in your code, you need to add following 
 #include "I2cSlave.h"  
 ```
 ```
-#include "lib/debug.h"  
+#include "serial.h"  
 ```  
 You can also find sources for I2C Master and Slave Library here:    
 [Master Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/drivers/I2cMaster.h)   
