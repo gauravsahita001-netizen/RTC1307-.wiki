@@ -178,6 +178,7 @@ Send data to the master.
 I2cSlave.read(data, &len);  
 ```
 Note: Call this only after rxComplete() is true.  
+
 ---  
 # 4. Code for I2C Master-Slave Callback test:  
 
@@ -338,43 +339,48 @@ TASK_RUN(master_tx)
 Step-by-Step:
   
 * 1. Variable declaration:  
-char temp[10]; → Buffer to hold data received from the slave.
+char temp[10]; → Buffer to hold data received from the slave.  
+
 ---
 
 * 2. Task start
-BEGIN(); → Marks the start of the process (OS macro).
+BEGIN(); → Marks the start of the process (OS macro).  
+
 ---
 
 * 3. Initial print
-Prints "Master :" once when the task begins.
+Prints "Master :" once when the task begins.  
+
 ---
 
 * 4. Infinite loop
-Continuously tries to send and receive data.
+Continuously tries to send and receive data.  
+
 ---
 
 * 5. I²C transfer
 
-* I2cMaster.transfer(0x10,"hello",6,temp,4)
-
+⋅⋅⋅⋅* I2cMaster.transfer(0x10,"hello",6,temp,4)
 Sends "hello" (6 bytes including null terminator) to slave at address 0x10.  
 Attempts to read 4 bytes back into temp.  
 Returns 0 if successful.  
+ 
 ---
 
-* 6. Result handling
+* 6. Result handling:  
+If success → prints "success" and the received data.  
+If failure → prints "failed". 
 
-If success → prints "success" and the received data.
-
-If failure → prints "failed".
 ---
 
-* 7. Delay
-DELAY_SEC(10); → Waits 10 seconds before repeating.
+* 7. Delay:  
+DELAY_SEC(10); → Waits 10 seconds before repeating.  
+
 ---
 
-* 8. Task end
-END(); → Marks the end of the process (OS macro).
+* 8. Task end:  
+END(); → Marks the end of the process (OS macro). 
+
 --- 
 
 ## 4.2 Slave Code Explaination:  
@@ -431,9 +437,82 @@ TASK_RUN(i2c_slave)
 ```  
 Step-by-step:  
 
+* 1. Variable declaration:  
+a. char data[50]; → Buffer for incoming data.    
+b. mos_uint16_t len; → Stores length of received/transmitted data.  
+  
+---
 
+* 2. Task start:  
+a. BEGIN(); → Marks the start of the process.  
+b. Prints "Slave :" once.  
+c. Immediately queues "bye" (4 bytes) to be sent to the master.    
 
+---
 
+* 3. Main loop:  
+Runs continuously.  
 
+--- 
 
+* 4. Receive handling:  
+a. if(I2cSlave.rxComplete()) → Checks if new data arrived from the master.  
+b. I2cSlave.read(data,&len); → Reads the data into data buffer.  
+c. Prints "Data = " followed by the received string.  
+
+---
+
+* 5. Transmit handling:  
+a. if(I2cSlave.txComplete(&len)) → Checks if the last transmission finished.  
+b. Prints "Data sent!".  
+c. Queues "bye" again for the next transmission.  
+
+---
+
+* 6. Delay:  
+DELAY_SEC(0.1); → Small pause (100 ms) to avoid busy looping.  
+
+---
+
+* 7. Task end:  
+END(); → Marks the end of the process.
+
+## 4.3 Config File content:  
+```c
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define COMPILER AVR_GCC
+#define SERIAL_ENABLE
+#define I2C_SLAVE_ENABLE
+#define DEBUG_LEVEL_CONF DEBUG_TEXT_ONLY
+
+#endif  
+```  
+## 4.4 MakeFile Content:  
+For Master Code:  
+```c
+PROJECT = i2c_master
+MOREY_OS_PATH = ../../..
+
+#ARCH = AVR_MEGA
+#CONTROLLER = MEGA8
+
+BOARD = ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include  
+``` 
+For Slave Code:  
+```c
+PROJECT = i2c_slave 
+MOREY_OS_PATH = ../../..
+
+#ARCH = AVR_MEGA
+#CONTROLLER = MEGA8
+
+BOARD = ARDUINO_UNO
+
+include $(MOREY_OS_PATH)/Makefile.include
+```
+PROJECT Macro will hold name of the project file name. MOREY_OS_PATH holds the location of Morey_os root directory. BOARD Macro should hold ARDUINO_UNO since we are programming for Arduino_uno board. And last line should remain the same as mentioned above.  
 
