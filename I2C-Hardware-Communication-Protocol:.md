@@ -15,6 +15,7 @@ I2C Uses two wires to Send and Recieve Data:
 
 ## 1.1 I2C Message Frames:  
 
+
 <img width="1280" height="323" alt="image" src="https://github.com/user-attachments/assets/cb6e07f8-897e-437b-8aa7-396eab1497e0" />
 
 With I2C, data is transferred in messages. Messages are broken up into frames of data. Each message has an address frame that contains the binary address of the slave, and one or more data frames that contain the data being transmitted. The message also includes start and stop conditions, read/write bits, and ACK/NACK bits between each data frame:
@@ -115,6 +116,323 @@ This communication happens repeatedly at regular intervals.
       Reads and prints the message.  
 * When the master requests data:  
       Send `bye` back to the master.  
+
+# 3 I2C Master-Slave Library:   
+To include I2C Master-Slave header file in your code, you need to add following lines in your code:   
+```
+#include "I2cMaster.h"  
+```
+```  
+#include "I2cSlave.h"  
+```
+```
+#include "lib/debug.h"  
+```  
+You can also find sources for I2C Master and Slave Library here:    
+[Master Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/drivers/I2cMaster.h)   
+[Slave Library](https://github.com/sudeshmoreyos/Morey_os-demo-1.0/blob/main/os/drivers/I2cSlave.h)   
+## 3.1 I2C Master and I2C Slave:  
+First step to initialise the Master and Slave, which holds the essential data required by I2c Master and I2C Slave respectively lib function.Initialisation is done as follows:   
+```
+I2cMaster.begin(10000);  
+```
+```
+I2cSlave.begin(0x10); // here, 0x10 is a slave address    
+```
+### 3.1.1 I2C Master Transfer Function:  
+`I2cMaster.transfer(mos_uint8_t slave_address, void * data_tx_void, mos_uint16_t data_tx_len, / void * data_rx_void, mos_uint16_t data_rx_len)`   
+Above Function transfer and Receive data.  
+```
+I2cMaster.transfer(0x10,"hello",6,temp,4);  
+```
+where,  
+0x10-> Slave Address  
+"hello"-> Sends data to Slave  
+6-> Length of the data received by Slave   
+temp-> Receiving Data from Slave   
+4-> Length of data rx by master  
+
+### 3.1.2 I2C Slave Function:  
+* `I2cSlave.rxComplete(void)`  
+This function checks the receving status of Slave.
+```
+I2cSlave.rxComplete()  
+```
+---
+* I2cSlave.read(void * data_rx_void, mos_uint16_t * data_rx_len):  
+Reads received data from master.
+```
+I2cSlave.read(data, &len);  
+```  
+---  
+* I2cSlave.txComplete(mos_uint16_t * data_tx_len):  
+
+Checks if Data transmission to master is complete.  
+```
+I2cSlave.txComplete(&len)  
+```   
+---
+* I2cSlave.read(void * data_tx_void, mos_uint16_t data_tx_len):  
+Send data to the master.   
+```
+I2cSlave.read(data, &len);  
+```
+Note: Call this only after rxComplete() is true.  
+---  
+# 4. Code for I2C Master-Slave Callback test:  
+
+Master Code:  
+```c
+// Declare here all header files used in the code.h , OS related files are included by default
+#include "morey_os.h"
+#include "I2cMaster.h"
+#include "serial.h"
+
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{    
+	Serial.begin(9600, SERIAL_8N1);
+	I2cMaster.begin(100000);
+}
+
+// Delcare all processes here
+TASK_CREATE(master_tx,"master transmit");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+TASK_AUTOSTART(&master_tx);
+
+TASK_RUN(master_tx)
+{
+  // Declare all variables here, please read documentation to understand 
+  // which variables should be declared as static variables 
+char temp[10];  
+
+  // Process starts here  
+  BEGIN();  
+	Serial.constPrintln("Master : ");
+
+  while(1)
+  {
+	Serial.constPrintln("sending data");
+	if(I2cMaster.transfer(0x10,"hello",6,temp,4)==0)
+	{
+		Serial.constPrintln("success");
+		Serial.constPrint("Data received = ");
+		Serial.println(temp);
+	}
+	else
+		Serial.constPrintln("failed");
+	DELAY_SEC(10);
+  }
+  
+  // process ends here
+  END();
+}
+
+```
+Slave Code:  
+```c
+// Declare here all header files used in the code.h , OS related files are included by default
+#include "morey_os.h"
+#include "I2cSlave.h"
+#include "serial.h"
+
+// Declare all initialization functions of controller peripherals in the setup function below
+void setup(void)
+{
+	Serial.begin(9600);
+	I2cSlave.begin(0x10);
+}
+
+// Delcare all processes here
+TASK_CREATE(i2c_slave,"i2c slave");
+
+// Delcare autostart  processes here. Atleast one process must be autostarted;
+TASK_AUTOSTART(&i2c_slave);
+
+TASK_RUN(i2c_slave)
+{
+	// Declare all variables here, please read documentation to understand 
+	// which variables should be declared as static variables            
+	char data[50];
+	mos_uint16_t len;
+	
+	
+	// Process starts here  
+	BEGIN();
+	Serial.println("Slave : ");
+	I2cSlave.print("bye",4);
+
+	while(1)
+	{		
+		if(I2cSlave.rxComplete())
+		{
+			I2cSlave.read(data,&len);
+			Serial.constPrint("Data = ");
+			Serial.println(data);
+		}
+		
+		if(I2cSlave.txComplete(&len))
+		{
+			Serial.constPrintln("Data sent!");
+			I2cSlave.print("bye",4);
+		}		
+		DELAY_SEC(0.1);
+	}
+	  
+  // process ends here
+  END();
+}  
+```
+## 4.1 Master Code Explaination:  
+ 
+### 4.1.1 Header Files:  
+```c
+#include "morey_os.h"
+#include "I2cMaster.h"
+#include "serial.h"   
+```  
+### 4.1.2 Setup Function:  
+```c
+void setup(void)
+{    
+	Serial.begin(9600, SERIAL_8N1);
+	I2cMaster.begin(100000);
+}  
+``` 
+SERIAL_8N1: 8 data bits, no parity, 1 stop bit  
+### 4.1.3 Task Creation (RTOS Part)  
+```c
+TASK_CREATE(master_tx,"master transmit");
+TASK_AUTOSTART(&master_tx);   
+```
+Here, we creat a task named `master_tx`.  
+AUTOSTART automatically starts the task when system boots. If number of tasks are more than one atleast one process must be autostarted.  
+
+### 4.1.4 TASK_RUN(master_tx):  
+This task contains the main logic of the program.  
+
+```c
+TASK_RUN(master_tx)
+{
+  char temp[10];  
+  BEGIN();  
+    Serial.constPrintln("Master : ");
+
+  while(1)
+  {
+    Serial.constPrintln("sending data");
+    if(I2cMaster.transfer(0x10,"hello",6,temp,4)==0)
+    {
+        Serial.constPrintln("success");
+        Serial.constPrint("Data received = ");
+        Serial.println(temp);
+    }
+    else
+        Serial.constPrintln("failed");
+    DELAY_SEC(10);
+  }
+  END();
+}
+```  
+Step-by-Step:
+  
+* 1. Variable declaration:  
+char temp[10]; → Buffer to hold data received from the slave.
+---
+
+* 2. Task start
+BEGIN(); → Marks the start of the process (OS macro).
+---
+
+* 3. Initial print
+Prints "Master :" once when the task begins.
+---
+
+* 4. Infinite loop
+Continuously tries to send and receive data.
+---
+
+* 5. I²C transfer
+
+* I2cMaster.transfer(0x10,"hello",6,temp,4)
+
+Sends "hello" (6 bytes including null terminator) to slave at address 0x10.  
+Attempts to read 4 bytes back into temp.  
+Returns 0 if successful.  
+---
+
+* 6. Result handling
+
+If success → prints "success" and the received data.
+
+If failure → prints "failed".
+---
+
+* 7. Delay
+DELAY_SEC(10); → Waits 10 seconds before repeating.
+---
+
+* 8. Task end
+END(); → Marks the end of the process (OS macro).
+--- 
+
+## 4.2 Slave Code Explaination:  
+### 4.2.1 Header:  
+```c
+#include "morey_os.h"  
+#include "I2cSlave.h"  
+#include "serial.h"  
+```
+### 4.2.2 Setup Function:  
+```c
+void setup(void)
+{
+    Serial.begin(9600);
+    I2cSlave.begin(0x10); // initialize slave with address 0x10
+}
+```
+### 4.2.3 Task Declaration:  
+```c
+TASK_CREATE(i2c_slave,"i2c slave");
+TASK_AUTOSTART(&i2c_slave);
+```   
+Defines a task called `i2c_slave`.  
+Sets it to autostart, so it begins running when the OS starts.  
+### 4.2.4 TASK_RUN:  
+```c
+TASK_RUN(i2c_slave)
+{
+    char data[50];
+    mos_uint16_t len;
+
+    BEGIN();
+    Serial.println("Slave : ");
+    I2cSlave.print("bye",4);
+
+    while(1)
+    {       
+        if(I2cSlave.rxComplete())
+        {
+            I2cSlave.read(data,&len);
+            Serial.constPrint("Data = ");
+            Serial.println(data);
+        }
+        
+        if(I2cSlave.txComplete(&len))
+        {
+            Serial.constPrintln("Data sent!");
+            I2cSlave.print("bye",4);
+        }       
+        DELAY_SEC(0.1);
+    }
+    END();
+}
+```  
+Step-by-step:  
+
+
+
 
 
 
