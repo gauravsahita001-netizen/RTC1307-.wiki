@@ -241,7 +241,7 @@ ds3231_enableAlarmInterrupt(2); // Enable Alarm2 interrupt
 
 # 5 RTC3231 Lib Example Code:  
 
-```
+```c
 // Declare here all header files used in the code.h , OS related files are included by default
 #include "morey_os.h"
 #include "Serial.h"
